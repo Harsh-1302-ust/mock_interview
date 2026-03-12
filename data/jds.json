@@ -1,0 +1,38 @@
+{
+  "python_sde2": {
+    "description": "We are looking for an experienced Software Development Engineer II (SDE-2) with strong expertise in Python backend development. The candidate will design and build scalable backend systems, develop high-performance APIs, and work on distributed microservices architectures. The ideal candidate should have strong system design skills and experience building production-grade systems.",
+    "key_responsibilities": [
+      "Design, develop, and maintain scalable backend services using Python.",
+      "Build RESTful APIs using frameworks such as FastAPI, Flask, or Django.",
+      "Design microservices-based architectures and ensure high availability and reliability.",
+      "Work with databases such as PostgreSQL, MongoDB, or Redis.",
+      "Implement asynchronous and concurrent processing using Python async programming.",
+      "Optimize performance and scalability of backend systems.",
+      "Write clean, maintainable, and well-tested code following best practices.",
+      "Collaborate with product managers, frontend developers, and DevOps teams.",
+      "Participate in system design discussions and architectural decisions."
+    ],
+    "required_skills": [
+      "Strong programming skills in Python.",
+      "Experience with backend frameworks like FastAPI, Flask, or Django.",
+      "Good understanding of REST API design and API security.",
+      "Experience with databases such as PostgreSQL, MySQL, or MongoDB.",
+      "Knowledge of distributed systems and microservices architecture.",
+      "Experience with Docker and containerization.",
+      "Familiarity with cloud platforms such as AWS, Azure, or GCP.",
+      "Understanding of asynchronous programming and event-driven architectures.",
+      "Strong understanding of data structures, algorithms, and system design."
+    ],
+    "preferred_skills": [
+      "Experience with message queues such as Kafka or RabbitMQ.",
+      "Knowledge of CI/CD pipelines and DevOps practices.",
+      "Experience with caching systems like Redis.",
+      "Exposure to large-scale system design and high-traffic services."
+    ],
+    "qualifications": [
+      "Bachelor’s or Master’s degree in Computer Science or related field.",
+      "3–6 years of experience in backend software development."
+    ],
+    "additional_notes": "The candidate should be capable of independently designing components, mentoring junior developers, and contributing to architecture decisions while delivering high-quality scalable software systems."
+  }
+}

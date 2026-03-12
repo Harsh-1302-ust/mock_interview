@@ -1,0 +1,60 @@
+{
+  "candidate_1": {
+    "name": "Rahul Sharma",
+    "experience": "4+ years",
+    "summary": "Backend Software Engineer with over 4 years of experience building scalable backend systems using Python. Strong expertise in REST API development, microservices architecture, distributed systems, and cloud deployments. Experienced in designing high-performance services and optimizing large-scale systems.",
+    "technical_skills": {
+      "programming_languages": ["Python", "JavaScript"],
+      "backend_frameworks": ["FastAPI", "Flask", "Django"],
+      "databases": ["PostgreSQL", "MongoDB", "MySQL"],
+      "caching": ["Redis"],
+      "messaging_systems": ["Kafka", "RabbitMQ"],
+      "cloud_platforms": ["AWS", "Azure"],
+      "containerization": ["Docker", "Kubernetes"],
+      "tools": ["Git", "CI/CD", "Jenkins"],
+      "concepts": ["Microservices Architecture", "Distributed Systems", "System Design", "Async Programming", "API Security"]
+    },
+    "professional_experience": [
+      {
+        "title": "Software Engineer II – TechNova Solutions",
+        "duration": "2022 – Present",
+        "responsibilities": [
+          "Designed and developed scalable REST APIs using FastAPI.",
+          "Built microservices handling over 2 million API requests per day.",
+          "Implemented asynchronous processing using Python asyncio.",
+          "Designed database schemas and optimized PostgreSQL queries for performance.",
+          "Integrated Redis caching to reduce database load by 40%.",
+          "Built background job processing systems using RabbitMQ.",
+          "Deployed containerized services using Docker and Kubernetes on AWS."
+        ]
+      },
+      {
+        "title": "Software Engineer – CloudEdge Technologies",
+        "duration": "2020 – 2022",
+        "responsibilities": [
+          "Developed backend services using Python and Flask.",
+          "Built APIs consumed by web and mobile applications.",
+          "Implemented authentication and authorization using JWT and OAuth.",
+          "Worked on system performance optimization and debugging production issues.",
+          "Collaborated with frontend and DevOps teams for deployment pipelines."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Real-Time Notification System",
+        "description": "Built a distributed notification service using Kafka and Python. Supported real-time event processing for multiple services. Improved notification delivery latency by 35%."
+      },
+      {
+        "name": "API Gateway Service",
+        "description": "Designed an API gateway for routing and authentication. Implemented rate limiting and request validation."
+      }
+    ],
+    "education": "Bachelor of Technology in Computer Science, Delhi Technological University",
+    "achievements": [
+      "Led backend architecture for a high-scale service used by 500k+ users.",
+      "Mentored junior engineers and conducted code reviews.",
+      "Reduced API response latency by 30% through performance optimizations."
+    ]
+  }
+}

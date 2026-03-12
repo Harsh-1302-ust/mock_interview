@@ -1,0 +1,89 @@
+# Python-related
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.env
+.env.*
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# FastAPI-related
+instance/
+*.log
+*.log.*
+*.pid
+*.sock
+
+# IDE and Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Byte-compiled files
+*.pyo
+*.pyc
+*.pyd
+
+# System-specific
+.DS_Store
+Thumbs.db
+
+# MongoDB-related
+*.lock
+mongod.lock
+logs/
+dump/
+
+# Python dependency files
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Coverage and testing
+.coverage
+*.coverage
+.cache/
+coverage.xml
+nosetests.xml
+
+# Distribution and packaging
+*.egg-info/
+dist/
+build/
+
+# Pytest cache
+.pytest_cache/
+.tox/
+
+# Migrations
+migrations/
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
+
+# User-specific
+*.bak
+*.tmp
+*.orig
+
+# Custom artifacts
+*.db
+*.sqlite3
+logs/
+
+# fonts
+*.ttf
+
+# Security - Keys and certificates
+#keys/
+certs/
+*.key
+#*.der
+*.pem
+*.crt
+*.p12
+*.pfx
