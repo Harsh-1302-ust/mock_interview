@@ -1,5 +1,6 @@
 import uuid
 import re
+import random
 
 from app.llm.azure_client import client
 from app.config.settings import MODEL_NAME
@@ -11,41 +12,39 @@ from app.utils.decorators import monitor_llm
 @monitor_llm("BT-gpt-5.2-Dev")
 async def generate_questions(jd, resume, language):
 
-    prompt = QUESTION_PROMPT.format(jd=jd, resume=resume, language=language)
+    prompt = QUESTION_PROMPT.format(
+        jd=jd,
+        resume=resume,
+        language=language
+    )
 
-    response = client.chat.completions.create(
+    response = await client.chat.completions.create(
         model=MODEL_NAME,
         messages=[{"role": "user", "content": prompt}],
-        temperature=0.7  # slightly higher for diversity
+        temperature=0
     )
 
     text = response.choices[0].message.content
 
     questions = []
-    seen = set()
     question_no = 1
 
-    for q in text.split("\n"):
+    blocks = text.split("Question:")
 
-        q = q.strip()
+    for block in blocks:
 
-        if not q:
+        if "Ideal Answer:" not in block:
             continue
 
-        # remove numbering like "1. "
-        q = re.sub(r"^\d+[\).\-\s]*", "", q)
+        parts = block.split("Ideal Answer:")
 
-        # normalize for duplicate detection
-        key = q.lower()
-
-        if key in seen:
-            continue
-
-        seen.add(key)
+        question = parts[0].strip()
+        ideal_answer = parts[1].strip()
 
         questions.append({
             "question_no": question_no,
-            "question": q,
+            "question": question,
+            "ideal_answer": ideal_answer,
             "question_id": str(uuid.uuid4())
         })
 

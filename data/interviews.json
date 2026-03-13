@@ -1,0 +1,72 @@
+{
+  "8c13eb0e-6ef9-4669-973f-cbd0ce7493f3": {
+    "questions": [
+      {
+        "question_no": 1,
+        "question": "You\u2019ve used FastAPI a lot\u2014what are the main reasons you\u2019d pick FastAPI over Flask for a new REST service?",
+        "ideal_answer": "FastAPI gives automatic request/response validation with Pydantic, built-in OpenAPI docs, and first-class async support, which helps for high-concurrency APIs. Flask is simpler and very flexible, but you typically add more libraries for validation, docs, and async patterns. For performance-sensitive APIs with clear schemas, FastAPI usually reduces boilerplate and runtime errors.",
+        "question_id": "eb90cd96-f862-49f7-a434-a687aa969372"
+      },
+      {
+        "question_no": 2,
+        "question": "When designing a REST API endpoint, what are a few concrete things you do to make it production-grade?",
+        "ideal_answer": "I define clear resource-oriented URLs, consistent status codes, and stable request/response schemas with versioning. I add authentication/authorization, input validation, idempotency where needed, and structured error responses. I also include observability (logs/metrics/traces) and rate limiting for abuse protection.",
+        "question_id": "8a380c5e-7efe-4bd8-a0d4-5e9e3628c94f"
+      },
+      {
+        "question_no": 3,
+        "question": "In your past work with JWT and OAuth, how do you decide which to use, and what are common pitfalls?",
+        "ideal_answer": "JWT is great for stateless auth between services or for APIs where you control token issuance, while OAuth is better for delegated authorization and third-party identity providers. Common pitfalls include overly long token lifetimes, storing sensitive data in JWT claims, and not validating issuer/audience/signature properly. Token revocation and key rotation strategies are also important.",
+        "question_id": "27651cee-c61b-4fdc-8efc-5d72caad50dd"
+      },
+      {
+        "question_no": 4,
+        "question": "You mentioned optimizing PostgreSQL queries\u2014what\u2019s your typical approach when an endpoint is slow due to database access?",
+        "ideal_answer": "I start by measuring with query logs/APM, then use EXPLAIN/EXPLAIN ANALYZE to find sequential scans, bad joins, or missing indexes. I\u2019ll add or adjust indexes, rewrite queries, reduce N+1 patterns, and ensure pagination is index-friendly. If needed, I denormalize selectively or introduce caching for hot reads.",
+        "question_id": "bb9700bc-d36c-457f-95c8-72dc4cdd06ac"
+      },
+      {
+        "question_no": 5,
+        "question": "You integrated Redis caching\u2014how do you choose a caching strategy and handle cache invalidation?",
+        "ideal_answer": "I pick a pattern like cache-aside for read-heavy endpoints: read from cache, fall back to DB, then populate with a TTL. Invalidation depends on data: for frequently updated entities, I use short TTLs plus explicit invalidation on writes, or versioned keys. I also watch for stampedes and use locking or request coalescing for hot keys.",
+        "question_id": "355a1496-4304-4aa3-8546-ba7f3926058e"
+      },
+      {
+        "question_no": 6,
+        "question": "You\u2019ve implemented async processing with asyncio\u2014what kinds of workloads benefit, and what are the common mistakes?",
+        "ideal_answer": "Async helps most with I/O-bound work like calling other services, DB/network operations, and handling many concurrent requests. Common mistakes are doing CPU-bound work in the event loop, blocking calls inside async functions, and mismanaging connection pools. For CPU-heavy tasks, I\u2019d use worker processes/queues instead.",
+        "question_id": "9f3759c0-8722-44b8-b297-11dcd19e1fd0"
+      },
+      {
+        "question_no": 7,
+        "question": "You built background job processing with RabbitMQ\u2014how do you design it for reliability and at-least-once delivery?",
+        "ideal_answer": "I use durable queues/exchanges, persistent messages, and explicit acknowledgements only after successful processing. I make handlers idempotent to tolerate retries and use dead-letter queues for poison messages. I also set prefetch limits to control concurrency and prevent a single consumer from being overwhelmed.",
+        "question_id": "6bd34c5a-4f6d-46cd-ba54-dabdf199b35c"
+      },
+      {
+        "question_no": 8,
+        "question": "Your services handled ~2 million requests/day\u2014what are the key things you monitor and tune to keep latency stable under load?",
+        "ideal_answer": "I monitor p95/p99 latency, error rates, saturation (CPU/memory), DB connection pool usage, and downstream dependency latency. Tuning often involves right-sizing workers, optimizing serialization, adding caching, and reducing chatty downstream calls. I also use load tests to validate changes and set SLO-based alerts.",
+        "question_id": "e455badb-9847-4794-bfcd-c3110a4953ca"
+      },
+      {
+        "question_no": 9,
+        "question": "In a microservices setup, how do you handle inter-service communication failures without cascading outages?",
+        "ideal_answer": "I use timeouts, retries with backoff and jitter, and circuit breakers to avoid retry storms. I design fallbacks where possible and use bulkheads to isolate resource usage per dependency. Good observability and correlation IDs help quickly identify which dependency is causing the degradation.",
+        "question_id": "d3f2bd86-ccc2-41ca-85c4-d8955fb68a9e"
+      },
+      {
+        "question_no": 10,
+        "question": "Let\u2019s do a system design scenario: design a real-time notification system (like the one on your resume) that supports multiple services publishing events and users receiving notifications quickly\u2014what are the core components and scaling choices?",
+        "ideal_answer": "I\u2019d use producers publishing events to Kafka topics, a consumer group that processes/filters/enriches events, and a delivery layer (WebSocket/SSE or push gateways) backed by a notification store for durability. Partitioning by user_id (or tenant) helps scale consumers and preserve ordering per user, and Redis can cache user routing/presence. I\u2019d add retry topics/DLQs, idempotency keys, and end-to-end tracing to keep delivery reliable and debuggable at scale.",
+        "question_id": "3952fefe-5aed-4a1e-9c42-a2da7b29a44b"
+      }
+    ],
+    "answers": {
+      "eb90cd96-f862-49f7-a434-a687aa969372": "FastAPI gives automatic request/response validation with Pydantic, built-in OpenAPI docs, and first-class async support, which helps for high-concurrency APIs. Flask is simpler and very flexible, but you typically add more libraries for validation, docs, and async patterns. For performance-sensitive APIs with clear schemas, FastAPI usually reduces boilerplate and runtime errors."
+    },
+    "analysis": {
+      "eb90cd96-f862-49f7-a434-a687aa969372": "Score: 10\n\nStrengths:\n- Accurately covers FastAPI\u2019s key advantages (Pydantic validation, automatic OpenAPI/docs, async-first design) and contrasts them well with Flask\u2019s simplicity and need for extra extensions.\n\nWeaknesses:\n- No meaningful weaknesses; it matches the ideal answer essentially verbatim.\n\nImprovements:\n- If expanding beyond the ideal, could briefly mention dependency injection, type-hint-driven developer ergonomics, and better editor/IDE support as additional practical benefits.\n\nIdeal Answer:\nFastAPI gives automatic request/response validation with Pydantic, built-in OpenAPI docs, and first-class async support, which helps for high-concurrency APIs. Flask is simpler and very flexible, but you typically add more libraries for validation, docs, and async patterns. For performance-sensitive APIs with clear schemas, FastAPI usually reduces boilerplate and runtime errors."
+    }
+  }
+}

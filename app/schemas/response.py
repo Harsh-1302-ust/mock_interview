@@ -4,6 +4,7 @@ class Question(BaseModel):
     question_no: int
     question: str
     question_id: str
+    ideal_answer: str
 
 
 class QuestionGenerationResponse(BaseModel):

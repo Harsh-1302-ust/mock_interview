@@ -10,7 +10,13 @@ def get_env(key: str):
     return value
 
 
-AZURE_OPENAI_ENDPOINT = get_env("AZURE_OPENAI_ENDPOINT_EUS2")
-AZURE_OPENAI_API_KEY = get_env("AZURE_OPENAI_APIKEY_EUS2")
-AZURE_OPENAI_API_VERSION = get_env("AZURE_OPENAI_API_VERSION")
-MODEL_NAME = get_env("MODEL_NAME")
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+AZURE_OPENAI_ENDPOINT_EUS2 = os.getenv("AZURE_OPENAI_ENDPOINT_EUS2")
+AZURE_OPENAI_APIKEY_EUS2 = os.getenv("AZURE_OPENAI_APIKEY_EUS2")
+AZURE_OPENAI_API_VERSION = os.getenv("AZURE_OPENAI_API_VERSION")
+
+MODEL_NAME = os.getenv("MODEL_NAME")
